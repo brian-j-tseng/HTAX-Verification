@@ -1,0 +1,84 @@
+session htax_regress
+{
+	top_dir : $ENV(PWD)/regression/ ;
+	pre_session_script : <text> echo "pre_session_script" </text>;
+};
+
+
+group all_test {
+
+      run_script: "cd $ENV(PWD) ; xrun -f run_vm.f +UVM_TESTNAME=simple_random_test" ;
+      scan_script: "vm_scan.pl ius.flt shell.flt" ;
+      count : 1;
+      pre_commands: "";
+      timeout: 13000000;
+      sv_seed: random;
+
+  ----------------------------------------------------------------
+  -- Simulation runs in the test container -----------------------
+  ----------------------------------------------------------------
+
+      test test1 {
+      	   run_script: "cd $ENV(PWD) ; xrun -f run_vm.f +UVM_TESTNAME=simple_random_test -define TEST1" ;
+           scan_script: "vm_scan.pl ius.flt shell.flt" ;
+	   count : 1;
+      };
+
+      test test2 {
+           run_script: "cd $ENV(PWD) ; xrun -f run_vm.f +UVM_TESTNAME=simple_random_test -define TEST2" ;
+           scan_script: "vm_scan.pl ius.flt shell.flt" ;
+           count : 1;
+      };
+
+      test test3 {
+           run_script: "cd $ENV(PWD) ; xrun -f run_vm.f +UVM_TESTNAME=simple_random_test -define TEST3" ;
+           scan_script: "vm_scan.pl ius.flt shell.flt" ;
+           count : 1;
+      };
+
+      test test4 {
+      	   run_script: "cd $ENV(PWD) ; xrun -f run_vm.f +UVM_TESTNAME=simple_random_test -define TEST4" ;
+           scan_script: "vm_scan.pl ius.flt shell.flt" ;
+	   count : 1;
+      };
+
+      test test5 {
+      	   run_script: "cd $ENV(PWD) ; xrun -f run_vm.f +UVM_TESTNAME=simple_random_test -define TEST5" ;
+           scan_script: "vm_scan.pl ius.flt shell.flt" ;
+	   count : 1;
+      };
+
+      test test6 {
+      	   run_script: "cd $ENV(PWD) ; xrun -f run_vm.f +UVM_TESTNAME=multiport_sequential_random_test -define TEST6" ;
+           scan_script: "vm_scan.pl ius.flt shell.flt" ;
+	   count : 5;
+      };
+
+    ------------------------------------------------------------
+    -- Add your tests here -------------------------------------
+    ------------------------------------------------------------
+    test test_short {
+      	   run_script: "cd $ENV(PWD) ; xrun -f run_vm.f +UVM_TESTNAME=multiport_short_test -define TEST_SHORT" ;
+           scan_script: "vm_scan.pl ius.flt shell.flt" ;
+	   count : 5;
+      };
+
+     test test_medium {
+      	   run_script: "cd $ENV(PWD) ; xrun -f run_vm.f +UVM_TESTNAME=multiport_medium_test -define TEST_MEDIUM" ;
+           scan_script: "vm_scan.pl ius.flt shell.flt" ;
+	   count : 5;
+      };
+     
+     test test_long {
+      	   run_script: "cd $ENV(PWD) ; xrun -f run_vm.f +UVM_TESTNAME=multiport_long_test -define TEST_LONG" ;
+           scan_script: "vm_scan.pl ius.flt shell.flt" ;
+	   count : 5;
+      };
+     
+     test test_delay {
+      	   run_script: "cd $ENV(PWD) ; xrun -f run_vm.f +UVM_TESTNAME=multiport_delay_test -define TEST_DELAY" ;
+           scan_script: "vm_scan.pl ius.flt shell.flt" ;
+	   count : 5;
+      };
+
+};

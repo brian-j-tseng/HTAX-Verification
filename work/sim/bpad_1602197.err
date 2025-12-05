@@ -1,0 +1,97 @@
+Operating system: Linux
+                  0.0.0 Linux 4.18.0-553.69.1.el8_10.x86_64 #1 SMP Thu Aug 7 18:10:00 EDT 2025 x86_64
+CPU: x86
+     AuthenticAMD family 23 model 49 stepping 0
+     1 CPU
+
+GPU: UNKNOWN
+
+Crash reason:  DUMP_REQUESTED
+Crash address: 0xf7aa437d
+Process uptime: not available
+
+Thread 0 (crashed)
+ 0  libcbreakpad.so + 0x2e37d
+    eip = 0xf7aa437d   esp = 0xf73d0590   ebp = 0xf73d06c8   ebx = 0xf7ad7000
+    esi = 0xf73d0778   edi = 0xf73d06f8   eax = 0x00000001   ecx = 0x00000001
+    edx = 0xf7f99108   efl = 0xf73d0594
+    Found by: given as instruction pointer in context
+ 1  libcbreakpad.so + 0x2c665
+    eip = 0xf7aa2665   esp = 0xf73d06d0   ebp = 0xf73d0828
+    Found by: previous frame's frame pointer
+ 2  xmsim + 0x14450d2
+    eip = 0x0948d0d2   esp = 0xf73d0830   ebp = 0x00000000
+    Found by: previous frame's frame pointer
+
+Loaded modules:
+0x08048000 - 0x09de9fff  xmsim  ???  (main)  (WARNING: No symbols, xmsim, 9E9609000015C37DAFA3EED2DE5986270)
+0xf25be000 - 0xf25dffff  libtbbmalloc.so.2  ???
+0xf25f6000 - 0xf2635fff  libtbb.so.2  ???
+0xf263d000 - 0xf2651fff  libtbbshm.so  ???
+0xf477f000 - 0xf4782fff  libxdt.so  ???
+0xf48ca000 - 0xf4968fff  libngen.so  ???
+0xf49b1000 - 0xf4b1ffff  libstdc++.so.6.0.28  ???
+0xf4b88000 - 0xf4b8afff  libuvmdpi.so  ???
+0xf4b8e000 - 0xf4ba0fff  libsdi-verilog-nld.so  ???
+0xf4ba9000 - 0xf4bc0fff  libsdi2-sst2-nld.so  ???
+0xf4bca000 - 0xf4c27fff  libdwapi.so  ???
+0xf4c8f000 - 0xf4ca5fff  libz.so.1.2.11  ???
+0xf4cad000 - 0xf4cb3fff  libuvmpli.so  ???
+0xf4cb8000 - 0xf59c7fff  librnc.so  ???
+0xf7444000 - 0xf7540fff  libStrapNC.so  ???
+0xf762c000 - 0xf76aafff  libdcapi.so  ???
+0xf76cb000 - 0xf76d0fff  libunicovdirmgr.so  ???
+0xf76d5000 - 0xf7727fff  LC_CTYPE  ???
+0xf7728000 - 0xf7741fff  locale-archive  ???
+0xf7742000 - 0xf77c9fff  libpcre2-8.so.0.7.1  ???
+0xf77cc000 - 0xf77f6fff  libselinux.so.1  ???
+0xf77fb000 - 0xf7801fff  libuuid.so.1.3.0  ???
+0xf7804000 - 0xf785bfff  libblkid.so.1.1.0  ???
+0xf7862000 - 0xf78c4fff  libmount.so.1.1.0  ???
+0xf78ca000 - 0xf78d1fff  librt-2.28.so  ???
+0xf78d4000 - 0xf798afff  libnss_myhostname.so.2  ???
+0xf7991000 - 0xf7995fff  libnss_dns-2.28.so  ???
+0xf7998000 - 0xf79abfff  libresolv-2.28.so  ???
+0xf79b1000 - 0xf79eafff  libnss_centrifydc.so.2  ???
+0xf79ec000 - 0xf79f7fff  libnss_files-2.28.so  ???
+0xf7a41000 - 0xf7a6ffff  libxmjudy.so.1.0.3  ???
+0xf7a76000 - 0xf7ac2fff  libcbreakpad.so  ???  (WARNING: No symbols, libcbreakpad.so, DACF4F0E7732124C810058EBDFF3BC6B0)
+0xf7ae5000 - 0xf7c86fff  libc-2.28.so  ???
+0xf7c8e000 - 0xf7ca3fff  libgcc_s.so.1  ???
+0xf7cab000 - 0xf7e19fff  libstdc++.so.6.0.28  ???
+0xf7e82000 - 0xf7f51fff  libm-2.28.so  ???
+0xf7f54000 - 0xf7f56fff  libdl-2.28.so  ???
+0xf7f59000 - 0xf7f74fff  libpthread-2.28.so  ???
+0xf7f7c000 - 0xf7f7dfff  _sv_export.so  ???
+0xf7f81000 - 0xf7f87fff  gconv-modules.cache  ???
+0xf7f8e000 - 0xf7f8ffff  linux-gate.so  ???
+0xf7f90000 - 0xf7fbefff  ld-2.28.so  ???
+
+******BACKTRACE*****
+vserror (xmsim) [0x948d0d2]
+serror (xmsim) [0x948e85a]
+sv_abrthandler (xmsim) [0x86e8c7e]
+nc_eod_write.part.0 (xmsim) [0x8bd8d7d]
+nc_fini_vsof_dump (xmsim) [0x8bd5c4a]
+dump_write_metrics_logs (xmsim) [0x823a379]
+nc_fini0 (xmsim) [0x823a59a]
+Tcl_Exit (xmsim) [0x8e0b7e2]
+exit_command (xmsim) [0x825a380]
+cmd_wrapper (xmsim) [0x86171fa]
+TclInvokeStringCommand (xmsim) [0x8d800ec]
+Dispatch (xmsim) [0x8d7fb85]
+TclNRRunCallbacks (xmsim) [0x8d855db]
+Tcl_EvalObjv (xmsim) [0x8d8565d]
+TclEvalEx (xmsim) [0x8d878bb]
+Tcl_EvalEx (xmsim) [0x8d87fbe]
+TclNREvalObjEx (xmsim) [0x8d880b4]
+TclEvalObjEx (xmsim) [0x8d883a4]
+Tcl_EvalObjEx (xmsim) [0x8d883e4]
+Tcl_RecordAndEvalObj (xmsim) [0x8e2877e]
+Tcl_RecordAndEval (xmsim) [0x8e28954]
+cmd_tcl_run (xmsim) [0x861b19c]
+xncmain (xmsim) [0x82391a4]
+ncmain (xmsim) [0x8237ec8]
+main (xmsim) [0x9dcff06]
+_start (xmsim) [0x8193b0d]
+******BACKTRACE END*****

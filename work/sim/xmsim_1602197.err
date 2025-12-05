@@ -1,0 +1,47 @@
+csi-xmsim - CSI: Command line:
+xmsim
+    -f /home/grads/b/breg017/labs/lab-10-brian-j-tseng/work/sim/xcelium.d/run.lnx86.22.03.d/n02-hera.olympus.ece.tamu.edu_1602197/xmsim.args
+        -INPUT @source /opt/coe/cadence/XCELIUM/tools/methodology/UVM/CDNS-1.1d/sv/files/tcl/uvm_sim.tcl
+        +UVM_VERBOSITY=UVM_LOW
+        +access+rwc
+        -uvmhome /opt/coe/cadence/XCELIUM/tools/methodology/UVM/CDNS-1.1d/sv
+        -sv_lib /opt/coe/cadence/XCELIUM/tools/methodology/UVM/CDNS-1.1d/sv/lib/libuvmpli.so
+        -INPUT waves.tcl
+        -COVOVERWRITE
+        -COVWORKDIR /home/grads/b/breg017/labs/lab-10-brian-j-tseng/work/sim/regression/htax_regress.breg017.25_12_04_14_04_23_4966/chain_0/all_test/run_10/cov_work
+        -SVSEED random
+        +UVM_TESTNAME=multiport_sequential_random_test
+        -MESSAGES
+        -SV_LIB /opt/coe/cadence/XCELIUM/tools/methodology/UVM/CDNS-1.1d/sv/lib/libuvmdpi.so
+        +EMGRLOG xrun.log
+        -XLSTIME 1764879169
+        -XLKEEP
+        -XLMODE ./xcelium.d/run.lnx86.22.03.d
+        -RUNMODE
+        -CDSLIB ./xcelium.d/run.lnx86.22.03.d/cds.lib
+        -HDLVAR ./xcelium.d/run.lnx86.22.03.d/hdl.var
+        -XLNAME xrun
+        -XLVERSION TOOL:	xrun	22.03-s012
+        -XLNAME ./xcelium.d/run.lnx86.22.03.d/n02-hera.olympus.ece.tamu.edu_1602197
+    -CHECK_VERSION TOOL:	xrun	22.03-s012
+    -LOG_FD 4
+    -LOG_FD_NAME xrun.log
+    -cmdnopsim
+    -runlock /home/grads/b/breg017/labs/lab-10-brian-j-tseng/work/sim/xcelium.d/run.lnx86.22.03.d/.xmlib.lock
+    -runscratch /home/grads/b/breg017/labs/lab-10-brian-j-tseng/work/sim/xcelium.d/run.lnx86.22.03.d/n02-hera.olympus.ece.tamu.edu_1602197
+
+csi-xmsim - CSI: *F,INTERR: INTERNAL EXCEPTION
+Observed simulation time : 9511850 NS + 45
+-----------------------------------------------------------------
+The tool has encountered an unexpected condition and must exit.
+Contact Cadence Design Systems customer support about this
+problem and provide enough information to help us reproduce it,
+including the logfile that contains this error message.
+  TOOL:	xmsim	22.03-s012
+  HOSTNAME: n02-hera.olympus.ece.tamu.edu
+  OPERATING SYSTEM: Linux 4.18.0-553.69.1.el8_10.x86_64 #1 SMP Thu Aug 7 18:10:00 EDT 2025 x86_64
+  MESSAGE: rts_abrthandler - SIGABRT unexpected violation pc=0xf7f8f129 addr=0x187295
+-----------------------------------------------------------------
+
+csi-xmsim - CSI: Cadence Support Investigation, recording details
+csi-xmsim - CSI: investigation complete took 0.000 secs, send this file to Cadence Support
